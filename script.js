@@ -13,7 +13,9 @@ const PROJECTS=[
 function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}
 function readTime(p){return Math.max(2,Math.round(p.content.replace(/<[^>]+>/g," ").split(/\s+/).length/180))+" min read"}
 function card(p,i){return `<article class="card" style="animation-delay:${i*0.07}s" onclick="openArticle('${p.slug}')"><div class="card-visual"></div><div class="meta">${fmt(p.date)} • ${p.category} • ${readTime(p)}</div><h3>${p.title}</h3><p>${p.excerpt}</p>${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</article>`}
-function renderFilters(){document.getElementById("filters").innerHTML=CATEGORIES.map(c=>`<button class="filter ${c===active?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("")}
+const MAIN_SECTIONS=["Semiconductor Physics","Floorplanning","Routing","Verification","Tape-Out Process","Fabrication","Packaging","Industry News"];
+function renderSections(){document.getElementById("sectionGrid").innerHTML=MAIN_SECTIONS.map((name,i)=>{const count=POSTS.filter(p=>p.category===name||p.tags.includes(name)).length;return `<article class="card" style="animation-delay:${i*0.06}s" onclick="setFilter('${name}');document.getElementById('blog').scrollIntoView({behavior:'smooth'})"><div class="card-visual"></div><div class="meta">0${i+1}</div><h3>${name}</h3><p>${count} post${count===1?'':'s'} →</p></article>`}).join("")}
+function renderFilters(){}
 function setFilter(c){active=c;renderFilters();renderPosts()}
 function renderPosts(){const q=document.getElementById("search").value.toLowerCase();
  const list=POSTS.filter(p=>(active==="All"||p.category===active||p.tags.includes(active))&&(!q||(p.title+p.excerpt+p.tags.join(" ")).toLowerCase().includes(q)));
@@ -26,9 +28,7 @@ function closeArticle(){document.getElementById("articleModal").hidden=true;docu
 document.getElementById("closeModal").onclick=closeArticle;
 document.getElementById("articleModal").addEventListener("click",e=>{if(e.target.id==="articleModal")closeArticle()});
 document.getElementById("search").addEventListener("input",renderPosts);
-document.getElementById("newsGrid").innerHTML=NEWS.map((n,i)=>`<article class="card" style="animation-delay:${i*0.07}s"><div class="card-visual"></div><div class="meta">${n[0]}</div><h3>${n[1]}</h3><p>${n[2]}</p><span class="tag">Read more →</span></article>`).join("");
-document.getElementById("projectGrid").innerHTML=PROJECTS.map((p,i)=>`<article class="card" style="animation-delay:${i*0.07}s"><div class="card-visual"></div><div class="meta">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><p><strong>Tools:</strong> ${p[3]}</p><p><strong>Challenge:</strong> ${p[4]}</p><p><strong>Solution:</strong> ${p[5]}</p></article>`).join("");
-renderFilters();renderPosts();
+renderSections();renderPosts();
 // loader, nav, reveal
 window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("done"),650));
 setTimeout(()=>document.getElementById("loader").classList.add("done"),1800);
@@ -51,5 +51,5 @@ resize();addEventListener("resize",resize);
  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
  if(d<125){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(56,189,248,${(1-d/125)*.22})`;ctx.stroke()}}
  requestAnimationFrame(draw)})();
-document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();
+document.getElementById("contactForm")?.addEventListener("submit",e=>{e.preventDefault();
  document.getElementById("formMsg").textContent="Thank you — your message has been noted. Silicon Diaries will get back soon.";e.target.reset()});
