@@ -72,3 +72,12 @@ nav{display:none;position:absolute;top:70px;right:5vw;flex-direction:column;back
 .hero-copy h1{color:#ffffff}
 .hero-copy h1 span{color:#67e8f9;-webkit-text-fill-color:#67e8f9;background:none}
 .hero-copy .subtitle{color:#dbeafe}
+
+/* Hero visibility guarantee */
+#loader{display:none!important}
+.hero:before{display:none!important}
+.hero-copy{position:relative;z-index:5;color:#ffffff}
+.hero-copy h1,.hero-copy h1 span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important;opacity:1!important;visibility:visible!important}
+.hero-copy .subtitle{color:#dbeafe!important;opacity:1!important;visibility:visible!important}
+.hero-copy .btn.primary{background:#2563eb!important;color:#ffffff!important;opacity:1!important;visibility:visible!important}
+body{background:#030712!important}
