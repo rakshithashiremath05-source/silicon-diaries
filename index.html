@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silicon Diaries — Exploring the World of Silicon</title>
+<meta name="description" content="Analog Design, Mixed-Signal ICs, VLSI Layout and Semiconductor Technology.">
+<link rel="stylesheet" href="style.css?v=20261222c"></head>
+<body>
+<div id="loader"><div class="loader-chip">◆</div><p>Initializing silicon…</p><div class="loader-bar"><span></span></div></div>
+<canvas id="bg"></canvas>
+<header id="nav"><a class="brand" href="#home">◆ Silicon Diaries</a>
+<nav><a href="#home">Home</a><a href="#blog">Blog</a><a href="#news">Technology &amp; News</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button id="menuBtn" aria-label="Menu">☰</button></header>
+<main>
+<section id="home" class="hero">
+<div class="hero-copy"><p class="eyebrow">SEMICONDUCTOR • ANALOG • MIXED-SIGNAL</p>
+<h1 style="color:#ffffff;opacity:1">Exploring the<br><span>World of Silicon</span></h1>
+<p class="subtitle" style="color:#dbeafe;opacity:1">Analog Design | Mixed-Signal ICs | VLSI Layout | Semiconductor Technology</p>
+<div class="hero-btns"><a class="btn primary" style="opacity:1;color:#ffffff" href="#blog">Explore the Blog</a><a class="btn ghost" href="#projects">Discover Projects</a></div>
+<div class="stats"><div><strong>8</strong><small>Knowledge areas</small></div><div><strong>Daily</strong><small>Technical notes</small></div><div><strong>Layout</strong><small>Analog focus</small></div></div></div>
+<div class="chip-stage" id="chipStage" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div>
+<div class="chip" id="chip"><div class="chip-core"><span>Si</span><small>ANALOG CORE</small></div>
+<i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i><i class="pin p5"></i><i class="pin p6"></i><i class="pin p7"></i><i class="pin p8"></i>
+<div class="trace t1"></div><div class="trace t2"></div><div class="trace t3"></div><div class="trace t4"></div></div>
+<div class="float-card fc1">DRC Clean ✓</div><div class="float-card fc2">Matching • Symmetry</div><div class="float-card fc3">PEX • LVS • ERC</div></div>
+<a class="scroll-hint" href="#blog">Scroll ↓</a></section>
+
+<section id="blog" class="section reveal"><p class="eyebrow">TECHNICAL BLOG</p><h2>Notes from the layout desk</h2>
+<div class="toolbar"><input id="search" type="search" placeholder="Search articles…"><div id="filters"></div></div>
+<div id="featured"></div><h3 class="subhead">Latest Articles</h3><div id="posts" class="grid"></div><p id="empty" hidden>No articles match yet.</p></section>
+
+<section id="news" class="section reveal"><p class="eyebrow">TECHNOLOGY &amp; NEWS</p><h2>Semiconductor pulse</h2><div id="newsGrid" class="grid"></div></section>
+<section id="projects" class="section reveal"><p class="eyebrow">PROJECTS</p><h2>Engineering showcase</h2><div id="projectGrid" class="grid"></div></section>
+
+<section id="about" class="section reveal"><div class="glass about-box"><p class="eyebrow">ABOUT</p><h2>A knowledge platform for silicon engineers</h2>
+<p>Silicon Diaries explores analog and mixed-signal IC design, physical layout engineering, semiconductor technology, verification, fabrication, packaging and tape-out — written simply, one concept at a time.</p>
+<div class="pill-row"><span>Analog &amp; Mixed-Signal</span><span>Physical Layout</span><span>Automation &amp; AI</span><span>Knowledge Sharing</span></div></div></section>
+
+<section id="contact" class="section reveal"><p class="eyebrow">CONTACT</p><h2>Start a conversation</h2>
+<form id="contactForm" class="glass"><label>Your name<input required name="name" autocomplete="name"></label>
+<label>Email<input required type="email" name="email" autocomplete="email"></label>
+<label>Message<textarea required name="message" rows="5"></textarea></label>
+<button class="btn primary" type="submit">Send Message</button><p id="formMsg"></p></form></section>
+</main><footer>© 2026 Silicon Diaries · Exploring the World of Silicon</footer>
+<div id="articleModal" hidden><div class="modal-card"><button id="closeModal">✕</button><div id="articleContent"></div></div></div>
+<script src="posts.js?v=20261222c"></script><script src="script.js?v=20261222c"></script>
+</body></html>
