@@ -13,11 +13,11 @@ const PROJECTS=[
 function fmt(d){return new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}
 function readTime(p){return Math.max(2,Math.round(p.content.replace(/<[^>]+>/g," ").split(/\s+/).length/180))+" min read"}
 const MAIN_SECTIONS=["Semiconductor Physics","Floorplanning","Routing","Verification","Tape-Out Process","Fabrication","Packaging","Industry News"];
-function renderSections(){document.getElementById("sectionGrid").innerHTML=MAIN_SECTIONS.map((name,i)=>{const count=POSTS.filter(p=>p.category===name||p.tags.includes(name)).length;return `<article class="card" style="animation-delay:${i*0.06}s" onclick="setFilter('${name}');const b=document.getElementById('blog');b.hidden=false;b.classList.add('visible');b.scrollIntoView({behavior:'smooth'})"><div class="card-visual"></div><div class="meta">0${i+1}</div><h3>${name}</h3><p>${count} post${count===1?'':'s'} →</p></article>`}).join("")}
+function renderSections(){document.getElementById("sectionGrid").innerHTML=MAIN_SECTIONS.map((name,i)=>{const count=POSTS.filter(p=>p.category===name).length;return `<article class="card" style="animation-delay:${i*0.06}s" onclick="setFilter('${name}');const b=document.getElementById('blog');b.hidden=false;b.classList.add('visible');b.scrollIntoView({behavior:'smooth'})"><div class="card-visual"></div><div class="meta">0${i+1}</div><h3>${name}</h3><p>${count} post${count===1?'':'s'} →</p></article>`}).join("")}
 function renderFilters(){}
 function setFilter(c){active=c;renderFilters();renderPosts()}
 function renderPosts(){
- const list=POSTS.filter(p=>active==="All"||p.category===active||p.tags.includes(active));
+ const list=POSTS.filter(p=>active==="All"||p.category===active);
  document.getElementById("blogHeading").textContent=active==="All"?"Topics":active;
  document.getElementById("posts").innerHTML=list.map((p,i)=>`<article class="card topic-card" style="animation-delay:${i*0.07}s" onclick="openArticle('${p.slug}')"><div class="meta">${fmt(p.date)}</div><h3>${p.title}</h3><p>Read blog →</p></article>`).join("");
  document.getElementById("empty").hidden=list.length>0}
