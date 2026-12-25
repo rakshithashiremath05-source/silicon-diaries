@@ -1,6 +1,77 @@
 // Add a new post by copying one object below and putting it at the top of the list.
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
+{
+    slug: "tape-out-what-it-means",
+    title: "Tape-Out: What Happens When a Chip Design Is Finally Sent Out",
+    date: "2026-12-25",
+    category: "Tape-Out Process",
+    tags: ["Tape-Out Process", "Layout", "Verification", "Manufacturing"],
+    excerpt: "Tape-out is the day the design leaves the design team and goes to the factory. After that, even a small change becomes slow and costly.",
+    content: `
+      <p>Every chip design has one big day: <strong>tape-out</strong>. It is the day the finished design is sent to the factory, called the foundry, so that real silicon can be made. The name comes from long ago, when designs were sent on magnetic tape. Today the files are sent digitally, but the name stayed.</p>
+      <h3>What is actually sent?</h3>
+      <p>The main file is usually in <strong>GDSII</strong> format. It contains the final layout shapes of every layer of the chip — where the transistors, wires and vias will be. The foundry uses this file to make the masks, which are like stencils used to print each layer on the wafer.</p>
+      <h3>What must be finished before tape-out?</h3>
+      <ul>
+        <li><strong>DRC and LVS clean:</strong> the layout follows the manufacturing rules and matches the schematic.</li>
+        <li><strong>Timing and power checks passed:</strong> the chip should run at the required speed without using too much power.</li>
+        <li><strong>Final reviews done:</strong> the team checks the full chip once more, because mistakes found after tape-out are very costly to fix.</li>
+      </ul>
+      <h3>Why is tape-out such a big moment?</h3>
+      <p>Before tape-out, a mistake can be fixed by editing the design. After tape-out, the masks are made and wafers are started. If a serious mistake is found then, the team may need a <strong>re-spin</strong> — making new masks and starting again. That costs a lot of money and many weeks of time.</p>
+      <h3>A simple way to remember</h3>
+      <p><strong>Tape-out is the point of no easy return.</strong> It means the design team is saying: this design is complete, checked, and ready to become real silicon.</p>
+    `
+  },
+{
+    slug: "verification-drc-vs-lvs",
+    title: "Verification Basics: DRC vs LVS, in Simple Words",
+    date: "2026-12-24",
+    category: "Verification",
+    tags: ["Verification", "DRC", "LVS", "Layout"],
+    excerpt: "DRC asks, can this layout be manufactured? LVS asks, is this layout the same circuit as the schematic? Both must pass.",
+    content: `
+      <p>When a layout looks finished, it is not finished yet. Before it can go for manufacturing, it must pass checks. Two of the most basic checks are <strong>DRC</strong> and <strong>LVS</strong>. They sound similar, but they ask two very different questions.</p>
+      <h3>DRC: Can this be made?</h3>
+      <p><strong>DRC</strong> means <strong>Design Rule Check</strong>. It checks the shapes in the layout against the rules of the manufacturing process. Is every wire wide enough? Is the spacing between two wires enough? Is a via placed correctly inside its metal?</p>
+      <p>Think of DRC like building rules for a house. The walls must have a minimum thickness, and doors must not be too close to each other. If a rule is broken, the chip may not manufacture correctly, even if the circuit idea is perfect.</p>
+      <h3>LVS: Is this the same circuit?</h3>
+      <p><strong>LVS</strong> means <strong>Layout Versus Schematic</strong>. It takes the layout, extracts the devices and connections from it, and compares them with the schematic. Are all the transistors there? Are they connected to the right nets? Is anything shorted or missing?</p>
+      <p>Think of LVS like checking a built house against its plan. The walls may follow every building rule, but if a room is connected to the wrong place, the house is still wrong.</p>
+      <h3>Why both are needed</h3>
+      <ul>
+        <li><strong>DRC clean, LVS failing:</strong> the layout can be manufactured, but it is not the circuit that was designed.</li>
+        <li><strong>LVS clean, DRC failing:</strong> the circuit connections are right, but the shapes break manufacturing rules.</li>
+        <li><strong>Both clean:</strong> the layout is the right circuit, drawn in a way the process can make.</li>
+      </ul>
+      <h3>A simple way to remember</h3>
+      <p><strong>DRC checks the drawing. LVS checks the circuit.</strong> One protects manufacturability, the other protects correctness. A good layout needs both, every time, before it moves to the next stage.</p>
+    `
+  },
+{
+    slug: "routing-sensitive-nets-shielding-spacing-symmetry",
+    title: "Routing Sensitive Nets: Shielding, Spacing and Symmetry",
+    date: "2026-12-23",
+    category: "Routing",
+    tags: ["Routing", "Shielding", "Crosstalk", "Analog Layout"],
+    excerpt: "A sensitive net is not just a wire. Its neighbours, its length and its symmetry can change how the circuit behaves.",
+    content: `
+      <p>In analog layout, <strong>routing is part of the circuit</strong>. Two wires that look the same in a schematic can behave very differently on silicon if one runs beside a noisy digital line and the other does not.</p>
+      <h3>Why sensitive nets need care</h3>
+      <p>Some nets carry very small signals, set a reference voltage, or connect the inputs of a sensitive pair. Even a tiny amount of extra noise or resistance on such a net can shift the output. That is why these nets are routed first, and routed with a plan.</p>
+      <h3>Three simple rules</h3>
+      <ul>
+        <li><strong>Give it space.</strong> Keep sensitive nets away from fast, noisy signals. More spacing means less unwanted coupling from a neighbour switching nearby.</li>
+        <li><strong>Shield it when needed.</strong> A quiet line tied to a stable supply or ground, placed beside the sensitive net, can block coupling from noisy lines on the other side. The shield must be a truly quiet net, not another switching signal.</li>
+        <li><strong>Keep pairs symmetric.</strong> If two nets should match, route them with the same length, the same width, the same number of vias and the same surroundings. Symmetry keeps their resistance and capacitance close, so neither side is favoured.</li>
+      </ul>
+      <h3>Short and direct wins</h3>
+      <p>Every extra length adds resistance and capacitance. For a sensitive net, the shortest clean route is usually the best route. Avoid long detours, avoid crossing noisy lines where possible, and if a crossing cannot be avoided, cross at a right angle instead of running parallel for a long distance.</p>
+      <h3>The simple check before you finish</h3>
+      <p>Before calling routing done, ask three questions: <strong>What runs beside this net? How long is it? Does its pair look the same?</strong> If those three answers are good, the routing is protecting the circuit instead of quietly fighting it.</p>
+    `
+  },
   {
     slug: "matching-pattern-gradients",
     title: "Matching Patterns: Why Gradients Decide Your Layout",
