@@ -1,6 +1,31 @@
 // Add a new post by copying one object below and putting it at the top of the list.
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
+  {
+    slug: "fabrication-photolithography-how-patterns-are-printed",
+    title: "Photolithography: How Patterns Are Printed on Silicon",
+    date: "2026-12-26",
+    category: "Fabrication",
+    tags: ["Fabrication", "Photolithography", "Wafer", "Manufacturing"],
+    excerpt: "A chip is not carved in one step. It is printed layer by layer, using light, a mask and a light-sensitive coating.",
+    content: `
+      <p>A finished chip looks like one solid piece, but it was built <strong>layer by layer</strong> on a round silicon wafer. The step that defines the shapes on each layer is called <strong>photolithography</strong>. In simple words, it is printing with light.</p>
+      <h3>The three things it needs</h3>
+      <ul>
+        <li><strong>A mask:</strong> a plate with the pattern for one layer, like a stencil. Each layer of the chip has its own mask.</li>
+        <li><strong>Photoresist:</strong> a light-sensitive coating spread evenly over the wafer.</li>
+        <li><strong>Light:</strong> shone through the mask so the pattern falls on the coating below.</li>
+      </ul>
+      <h3>What happens, step by step</h3>
+      <p>First, the wafer is coated with photoresist. Then light is shone through the mask. The parts of the coating that receive light change their chemical nature. After that, a developer washes away either the exposed parts or the unexposed parts, depending on the type of resist. What remains is the pattern, standing on the wafer like a tiny stencil.</p>
+      <p>With that stencil in place, the next step can work only on the open areas — for example, etching material away, adding a new material, or implanting atoms to change how the silicon behaves. Then the remaining resist is removed, and the whole cycle repeats for the next layer.</p>
+      <h3>Why alignment matters so much</h3>
+      <p>Every layer must line up almost perfectly with the layers below it. A via that lands slightly off its metal below may connect poorly or not at all. That is why the machines check alignment marks on the wafer before printing each new layer, and why layout rules keep a safety margin around every shape.</p>
+      <h3>A simple way to remember</h3>
+      <p><strong>The mask holds the pattern, the resist receives it, and light does the printing.</strong> Repeat that for layer after layer, and a plain silicon wafer slowly becomes a chip with billions of transistors.</p>
+    `
+  },
+
 {
     slug: "tape-out-what-it-means",
     title: "Tape-Out: What Happens When a Chip Design Is Finally Sent Out",
