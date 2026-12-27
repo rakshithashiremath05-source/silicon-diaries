@@ -2,6 +2,30 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "packaging-why-a-chip-needs-a-package",
+    title: "Chip Packaging: Why a Tiny Die Needs a Home",
+    date: "2026-12-27",
+    category: "Packaging",
+    tags: ["Packaging", "Die", "Wire Bonding", "Flip Chip"],
+    excerpt: "The silicon die is the brain of a chip, but it is small, fragile and hard to connect. The package protects it and connects it to the outside world.",
+    content: `
+      <p>When a wafer is finished, it is cut into many small pieces. Each piece is called a <strong>die</strong>. The die holds the actual circuit, but by itself it is not yet a chip you can put on a board. It is tiny, fragile, and its connection points are far too small for normal soldering. That is why every die needs a <strong>package</strong>.</p>
+      <h3>What does a package do?</h3>
+      <ul>
+        <li><strong>It protects the die.</strong> The package shields the silicon from dust, moisture, handling and small mechanical shocks.</li>
+        <li><strong>It connects the die to the board.</strong> Inside, fine connections join the die to the package. Outside, larger pins or balls join the package to the circuit board.</li>
+        <li><strong>It helps remove heat.</strong> A working chip produces heat, and the package gives that heat a path to escape.</li>
+      </ul>
+      <h3>Two common ways to connect the die</h3>
+      <p>In <strong>wire bonding</strong>, the die sits face-up in the package and very thin wires connect its edge pads to the package leads. It is simple, well understood and widely used.</p>
+      <p>In <strong>flip-chip</strong> packaging, the die is turned face-down and connected through many small solder bumps spread across its surface. This gives shorter connections and more connection points, which helps when a chip needs many signals or fast performance.</p>
+      <h3>Why packaging is not just a box</h3>
+      <p>The package is part of the electrical path. Long or poorly planned connections can add resistance and unwanted coupling, and poor heat removal can limit how hard the chip can work. So packaging choices affect speed, power, size and cost — not just appearance.</p>
+      <h3>A simple way to remember</h3>
+      <p><strong>The die does the thinking, and the package protects it, connects it and helps it stay cool.</strong> A chip is only ready for the real world when both parts work together.</p>
+    `
+  },
+  {
     slug: "fabrication-photolithography-how-patterns-are-printed",
     title: "Photolithography: How Patterns Are Printed on Silicon",
     date: "2026-12-26",
