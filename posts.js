@@ -2,6 +2,31 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "semiconductor-physics-doping-n-type-p-type",
+    title: "Doping: How a Tiny Impurity Changes Silicon Completely",
+    date: "2026-12-29",
+    category: "Semiconductor Physics",
+    tags: ["Semiconductor Physics", "Doping", "N-Type", "P-Type"],
+    excerpt: "Pure silicon does not conduct electricity very well. Adding a tiny, controlled amount of another element changes that — and makes every transistor possible.",
+    content: `
+      <p>Silicon is called a <strong>semiconductor</strong> because it sits in between: it does not conduct electricity as easily as a metal, but it is not a complete insulator either. On its own, pure silicon is actually a poor conductor. The trick that makes it useful is called <strong>doping</strong>.</p>
+      <h3>What is doping?</h3>
+      <p>Doping means adding a very small, carefully controlled amount of another element into the silicon. The amount is tiny — often around one impurity atom for every million silicon atoms, or even less — but the effect on how the silicon behaves is huge.</p>
+      <h3>N-type: extra electrons</h3>
+      <p>When silicon is doped with an element such as phosphorus, each impurity atom brings one <strong>extra electron</strong> that is free to move. Electrons carry negative charge, so this is called <strong>n-type</strong> silicon. The electrons are the main charge carriers, and the silicon now conducts much better.</p>
+      <h3>P-type: missing electrons, called holes</h3>
+      <p>When silicon is doped with an element such as boron, each impurity atom has one electron too few. That missing spot is called a <strong>hole</strong>. A hole behaves like a positive charge that can move, because a neighbouring electron can jump in and leave a new hole behind. This is called <strong>p-type</strong> silicon, and holes are its main charge carriers.</p>
+      <h3>Why this matters for every chip</h3>
+      <ul>
+        <li><strong>Transistors are built from n-type and p-type regions.</strong> The source and drain of a transistor, and the well it sits in, are all made by doping different areas in different ways.</li>
+        <li><strong>The amount of doping sets the behaviour.</strong> More doping generally means lower resistance and changes the voltage at which a transistor turns on.</li>
+        <li><strong>Layout depends on it too.</strong> Wells, guard rings and substrate connections in a layout all exist because different doped regions must be kept separate, biased correctly and protected from unwanted paths.</li>
+      </ul>
+      <h3>A simple way to remember</h3>
+      <p><strong>N-type has extra electrons. P-type has extra holes. Doping is how we choose which one silicon becomes.</strong> Almost everything in a chip — every transistor, diode and well — starts with that one simple idea.</p>
+    `
+  },
+  {
     slug: "packaging-why-a-chip-needs-a-package",
     title: "Chip Packaging: Why a Tiny Die Needs a Home",
     date: "2026-12-27",
