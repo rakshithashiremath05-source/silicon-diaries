@@ -2,6 +2,29 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "industry-news-why-chip-factories-in-more-places",
+    title: "Industry News: Why New Chip Factories Are Coming Up in More Places",
+    date: "2026-12-30",
+    category: "Industry News",
+    tags: ["Industry News", "Fab", "Supply Chain", "Manufacturing"],
+    excerpt: "Chip factories used to be concentrated in a few places. Now new fabs are being planned in more countries — here is why that matters.",
+    content: `
+      <p>One of the biggest stories in the semiconductor industry is not a new chip. It is <strong>where chips are made</strong>. For many years, most advanced chip factories, called <strong>fabs</strong>, were concentrated in a small number of places. Now, new fabs are being planned and built in more countries than before.</p>
+      <h3>Why is this happening?</h3>
+      <ul>
+        <li><strong>Supply security.</strong> Chips go into phones, cars, medical devices and defence equipment. Countries do not want all of that supply to depend on one region, because a disruption there can stop production everywhere.</li>
+        <li><strong>Growing demand.</strong> Artificial intelligence, electric vehicles and connected devices all need more chips, and more advanced ones. Existing fabs alone cannot meet that demand.</li>
+        <li><strong>Government support.</strong> Many governments now offer incentives to attract fabs, because a fab brings skilled jobs and pulls a whole ecosystem of suppliers along with it.</li>
+      </ul>
+      <h3>Why a fab takes so long</h3>
+      <p>A fab is not an ordinary factory. It needs extremely clean rooms, stable power and water, and machines that can print patterns far smaller than a human hair. Building one and bringing it to full production takes <strong>years, not months</strong>. That is why announcements today are really about chip supply several years from now.</p>
+      <h3>What it means for engineers</h3>
+      <p>More fabs in more places means more work across the whole chain — design, layout, verification, packaging and testing all grow together. It also means the skills behind a chip, from device physics to careful layout, are becoming valuable in more parts of the world.</p>
+      <h3>A simple way to remember</h3>
+      <p><strong>The industry is spreading out so that chip supply is safer and closer to demand.</strong> When you see news of a new fab, remember: it is a long-term bet on where the next generation of chips will be made.</p>
+    `
+  },
+  {
     slug: "semiconductor-physics-doping-n-type-p-type",
     title: "Doping: How a Tiny Impurity Changes Silicon Completely",
     date: "2026-12-29",
