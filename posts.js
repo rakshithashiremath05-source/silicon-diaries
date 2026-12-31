@@ -2,6 +2,32 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "semiconductor-physics-pn-junction",
+    title: "The PN Junction: Where Two Types of Silicon Meet",
+    date: "2026-12-31",
+    category: "Semiconductor Physics",
+    tags: ["Semiconductor Physics", "PN Junction", "Diode", "Depletion Region"],
+    excerpt: "Put p-type and n-type silicon together and something useful happens at the border. That border is the pn junction, and it sits inside almost every device on a chip.",
+    content: `
+      <p>Silicon can be made <strong>p-type</strong>, with extra holes, or <strong>n-type</strong>, with extra electrons. On their own, both simply conduct electricity. The interesting part begins when the two are placed side by side in one piece of silicon. The border between them is called a <strong>pn junction</strong>.</p>
+      <h3>What happens at the border?</h3>
+      <p>Electrons from the n-side and holes from the p-side are attracted towards each other, so some of them cross the border and cancel each other out. This leaves a thin region near the border with almost no free electrons or holes. It is called the <strong>depletion region</strong>, because it is depleted — emptied — of charge carriers.</p>
+      <p>The depletion region also creates a small built-in electric field. That field pushes back against more carriers crossing, so the movement soon balances itself. The junction then sits quietly, with a barrier in the middle.</p>
+      <h3>Forward bias: the barrier comes down</h3>
+      <p>If we apply a voltage that pushes electrons from the n-side towards the p-side, the barrier becomes smaller. Once the voltage is high enough — around 0.7 volts for a typical silicon junction — carriers cross easily and current flows. This is called <strong>forward bias</strong>.</p>
+      <h3>Reverse bias: the barrier grows</h3>
+      <p>If we apply the voltage the other way, the barrier becomes larger and the depletion region becomes wider. Almost no current flows, apart from a very small leakage. This is called <strong>reverse bias</strong>. A device that conducts in one direction and blocks in the other is a <strong>diode</strong> — and a diode is, at its heart, one pn junction.</p>
+      <h3>Why this matters for every chip</h3>
+      <ul>
+        <li><strong>Transistors contain pn junctions.</strong> The source and drain of a transistor form junctions with the well or substrate around them, and those junctions must stay reverse biased in normal operation.</li>
+        <li><strong>Junctions have capacitance.</strong> The depletion region behaves a little like a capacitor, and that capacitance slows switching. Layout choices, such as the size of a diffusion area, change it.</li>
+        <li><strong>Junctions must be protected.</strong> Guard rings and correct well connections in a layout exist partly to keep these junctions safe and to stop unwanted current paths.</li>
+      </ul>
+      <h3>A simple way to remember</h3>
+      <p><strong>A pn junction is a one-way door built into silicon.</strong> Forward bias opens the door, reverse bias closes it — and almost every device on a chip is built around that simple idea.</p>
+    `
+  },
+  {
     slug: "industry-news-why-chip-factories-in-more-places",
     title: "Industry News: Why New Chip Factories Are Coming Up in More Places",
     date: "2026-12-30",
