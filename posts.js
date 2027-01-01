@@ -2,6 +2,30 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "floorplanning-noisy-and-quiet-blocks",
+    title: "Floorplanning: Why Noisy and Quiet Blocks Need Their Own Corners",
+    date: "2027-01-01",
+    category: "Floorplanning",
+    tags: ["Floorplanning", "Analog Layout", "Noise", "Placement"],
+    excerpt: "Digital blocks switch fast and make electrical noise. Analog blocks listen to tiny signals. A good floorplan keeps them apart before routing even begins.",
+    content: `
+      <p>Not all blocks on a chip behave the same way. <strong>Digital blocks</strong> switch on and off very fast, thousands or millions of times a second. <strong>Analog blocks</strong> often work with very small, delicate signals. If the two sit too close together, the busy digital side can disturb the quiet analog side. Deciding where each block sits, so this does not happen, is part of <strong>floorplanning</strong>.</p>
+      <h3>Why does switching make noise?</h3>
+      <p>Every time a digital circuit switches, it suddenly pulls current from the power supply. That sudden pull can make the supply voltage wobble a little, and it can also send small disturbances through the silicon itself, which is shared by everything on the chip. These disturbances are tiny — but an analog circuit that is measuring a very small signal can still notice them.</p>
+      <h3>What a good floorplan does about it</h3>
+      <ul>
+        <li><strong>Give sensitive blocks distance.</strong> The most delicate analog blocks are placed away from fast digital logic and from busy input-output pins, so noise has further to travel and becomes weaker on the way.</li>
+        <li><strong>Keep related quiet blocks together.</strong> Analog blocks that work with each other sit near each other, so their sensitive connections stay short.</li>
+        <li><strong>Plan separate power paths.</strong> Analog and digital supplies are often routed separately and only joined carefully, so digital current surges do not flow through the analog supply.</li>
+        <li><strong>Leave room for protection.</strong> Space is kept around sensitive areas for guard rings and other structures that help block disturbances travelling through the silicon.</li>
+      </ul>
+      <h3>Why this must be decided early</h3>
+      <p>Once blocks are placed and wires are routed, moving a block means redoing a lot of work. Noise problems found late are painful to fix. That is why the noisy-versus-quiet question is answered on the first map of the chip, not at the end.</p>
+      <h3>A simple way to remember</h3>
+      <p><strong>Let the noisy blocks be noisy in their own corner, and give the quiet blocks a calm corner of their own.</strong> Good floorplanning is partly about distance — and distance is cheapest before anything is drawn.</p>
+    `
+  },
+  {
     slug: "semiconductor-physics-pn-junction",
     title: "The PN Junction: Where Two Types of Silicon Meet",
     date: "2026-12-31",
