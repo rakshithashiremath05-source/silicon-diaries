@@ -2,6 +2,31 @@
 // content is simple HTML: use <p>, <h3>, <ul><li>, <strong>, <code>.
 const POSTS = [
   {
+    slug: "routing-why-wires-travel-in-layers",
+    title: "Routing: Why Wires on a Chip Travel in Layers",
+    date: "2027-01-02",
+    category: "Routing",
+    tags: ["Routing", "Metal Layers", "Vias", "Layout"],
+    excerpt: "A chip has far too many connections to draw on one flat surface. So its wires travel on stacked metal layers, joined by tiny connections called vias.",
+    content: `
+      <p>Imagine trying to connect every pin in a busy city using roads drawn on a single sheet of paper. Roads would cross each other everywhere, and at every crossing it would be unclear whether they join or simply pass over one another. A chip has the same problem, with millions of connections. The answer is <strong>routing in layers</strong>: the wires are drawn on several stacked sheets of metal, one above another.</p>
+      <h3>What is a metal layer?</h3>
+      <p>Above the transistors, a chip is built up layer by layer. Each <strong>metal layer</strong> is a thin sheet of metal in which wires are patterned, separated from the layers above and below by insulating material. The lowest layers, closest to the transistors, are thin and tightly spaced, which suits short local connections. The higher layers are usually thicker and more widely spaced, which suits long connections and power lines that must carry more current.</p>
+      <h3>How does a wire change layers?</h3>
+      <p>A wire that needs to move from one layer to another uses a <strong>via</strong>: a small vertical connection through the insulation between two layers. Think of a building with several floors. The metal layers are the floors, the wires are corridors on each floor, and the vias are the staircases between them. A single connection on a chip may travel along one layer, climb through a via, travel further on another layer, and climb again before it arrives.</p>
+      <h3>Why layers also help with direction</h3>
+      <p>On many chips, neighbouring metal layers are given preferred directions: one layer runs mostly horizontally, the next mostly vertically. This simple rule keeps wires organised, reduces unnecessary crossings on the same layer, and makes it far easier for both engineers and routing tools to find a clear path.</p>
+      <h3>What can go wrong</h3>
+      <ul>
+        <li><strong>Congestion.</strong> If too many wires want the same area, there is no clear path left. Good floorplanning leaves routing space where it will be needed.</li>
+        <li><strong>Resistance.</strong> Thin, long wires resist the flow of current, which can slow signals and drop voltage. Long routes often move up to thicker layers to reduce this.</li>
+        <li><strong>Too many vias.</strong> Every via adds a little resistance too, so a route that keeps changing layers for no reason is slower than a direct one.</li>
+      </ul>
+      <h3>A simple way to remember</h3>
+      <p><strong>Routing is a city built in storeys: wires run along metal layers, and vias are the staircases between them.</strong> Layers turn an impossible flat tangle into an organised three-dimensional network.</p>
+    `
+  },
+  {
     slug: "floorplanning-noisy-and-quiet-blocks",
     title: "Floorplanning: Why Noisy and Quiet Blocks Need Their Own Corners",
     date: "2027-01-01",
