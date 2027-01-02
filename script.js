@@ -29,7 +29,7 @@ function toggleSection(i,name){
  panel.hidden=false;
  toggle.setAttribute("aria-expanded","true")}
 function openArticle(slug){const p=POSTS.find(x=>x.slug===slug);if(!p)return;
- document.getElementById("articleContent").innerHTML=`<div class="meta">${fmt(p.date)} • ${p.category} • ${readTime(p)}</div><h2>${p.title}</h2>${p.content}${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}`;
+ document.getElementById("articleContent").innerHTML=`<div class="meta">${fmt(p.date)} • ${p.category} • ${readTime(p)}</div><h2>${p.title}</h2>${SECTION_IMAGES[p.category]?`<figure class="article-image"><img src="${SECTION_IMAGES[p.category]}" alt="${p.category}" loading="lazy"></figure>`:""}${p.content}${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}`;
  document.getElementById("articleModal").hidden=false;document.body.style.overflow="hidden"}
 function closeArticle(){document.getElementById("articleModal").hidden=true;document.body.style.overflow=""}
 document.getElementById("closeModal").onclick=closeArticle;

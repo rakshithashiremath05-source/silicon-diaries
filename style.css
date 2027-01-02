@@ -101,3 +101,5 @@ body{background:#030712!important}
 .dropdown-topic:hover,.dropdown-topic:focus-visible{border-color:rgba(103,232,249,.7);transform:translateY(-2px)}
 .dropdown-read{color:#67e8f9;font-size:.86rem}
 .dropdown-empty{color:#a9bdd6;margin:0}
+.article-image{margin:0 0 28px;border-radius:20px;overflow:hidden;border:1px solid rgba(103,232,249,.3)}
+.article-image img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block}
